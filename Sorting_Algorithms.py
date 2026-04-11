@@ -3,6 +3,7 @@ import time
 import tracemalloc
 from datetime import datetime, timedelta
 import matplotlib.pyplot as plt
+import csv
 
 def bubble_sort(arr):
     result=arr.copy()
@@ -141,6 +142,50 @@ def plot_results(results, sizes, algorithms, title_prefix, y_label, output_suffi
                     plt.savefig(file_name)
                     plt.show()
 
+def load_real_world_ev_data(file_path, limit=20000):
+    values= []
+    with open(file_path,"r", encoding= "utf-8") as file:
+        reader= csv.DictReader(file)
+
+        for row in reader:
+            value= row.get("Electric Range","").strip()
+
+            if value=="":
+                continue
+            try:
+                values.append(int(float(value)))
+            except ValueError:
+                continue
+            if len(values)>= limit:
+                break
+    return values
+def run_real_world_test():
+    file_path="/Users/shaurya/Documents/SEP/Algocomp/pythonProject1"
+    real_data= load_real_world_ev_data(file_path, limit=20000)
+
+    print("\nReal World Dataset Test: Washington EV Population Data")
+    print(f"Loaded{len(real_data)} Values")
+
+    real_world_algorithms ={
+        "Merge Sort": merge_sort,
+        "Quick Sort": quick_sort
+    }
+    for algorithm_name, algorithm_function in real_world_algorithms.items():
+        execution_time, peak_memory= measure_algorithm(algorithm_name,real_data)
+
+    print(
+        f"{algorithm_name} | Real-world size: {len(real_data)} | "
+        f"Time: {execution_time:.6f} s | Memory: {peak_memory:.2f} bytes"
+    )
+
+    bubble_sample = real_data[:2000]
+    bubble_time, bubble_memory = measure_algorithm(bubble_sort, bubble_sample)
+
+    print(
+        f"Bubble Sort | Real-world size: {len(bubble_sample)} | "
+        f"Time: {bubble_time:.6f} s | Memory: {bubble_memory:.2f} bytes"
+    )
+
 def main():
     sizes=[500,1000,2000]
     runs=3
@@ -178,6 +223,7 @@ def main():
         "Memory (bytes)",
         "memory"
     )
+    run_real_world_test()
 
 
 if __name__ == "__main__":
