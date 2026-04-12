@@ -160,18 +160,18 @@ def load_real_world_ev_data(file_path, limit=20000):
                 break
     return values
 def run_real_world_test():
-    file_path="/Users/shaurya/Documents/SEP/Algocomp/pythonProject1"
+    file_path="/Users/shaurya/Documents/SEP/Algocomp/pythonProject1/Electric_Vehicle_Population_Data.csv"
     real_data= load_real_world_ev_data(file_path, limit=20000)
 
     print("\nReal World Dataset Test: Washington EV Population Data")
     print(f"Loaded{len(real_data)} Values")
 
     real_world_algorithms ={
-        "Merge Sort": merge_sort,
-        "Quick Sort": quick_sort
+        "Merge_Sort": merge_sort,
+        "Quick_Sort": quick_sort
     }
     for algorithm_name, algorithm_function in real_world_algorithms.items():
-        execution_time, peak_memory= measure_algorithm(algorithm_name,real_data)
+        execution_time, peak_memory= measure_algorithm(algorithm_function,real_data)
 
     print(
         f"{algorithm_name} | Real-world size: {len(real_data)} | "
