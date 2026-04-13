@@ -160,31 +160,80 @@ def load_real_world_ev_data(file_path, limit=20000):
                 break
     return values
 def run_real_world_test():
-    file_path="/Users/shaurya/Documents/SEP/Algocomp/pythonProject1/Electric_Vehicle_Population_Data.csv"
-    real_data= load_real_world_ev_data(file_path, limit=20000)
+    file_path = "/Users/shaurya/Documents/SEP/Algocomp/pythonProject1/Electric_Vehicle_Population_Data.csv"
 
-    print("\nReal World Dataset Test: Washington EV Population Data")
-    print(f"Loaded{len(real_data)} Values")
+    real_world_sizes = [20000, 50000]
+    merge_times = []
+    quick_times = []
+    merge_memory = []
+    quick_memory = []
 
-    real_world_algorithms ={
-        "Merge_Sort": merge_sort,
-        "Quick_Sort": quick_sort
-    }
-    for algorithm_name, algorithm_function in real_world_algorithms.items():
-        execution_time, peak_memory= measure_algorithm(algorithm_function,real_data)
+    print("\nReal-world dataset test: Washington EV Population Data")
 
-    print(
-        f"{algorithm_name} | Real-world size: {len(real_data)} | "
-        f"Time: {execution_time:.6f} s | Memory: {peak_memory:.2f} bytes"
-    )
+    for size in real_world_sizes:
+        real_data = load_real_world_ev_data(file_path, limit=size)
+        print(f"\nLoaded {len(real_data)} values for real-world test")
 
-    bubble_sample = real_data[:2000]
+        merge_time, merge_mem = measure_algorithm(merge_sort, real_data)
+        quick_time, quick_mem = measure_algorithm(quick_sort, real_data)
+
+        merge_times.append(merge_time)
+        quick_times.append(quick_time)
+        merge_memory.append(merge_mem)
+        quick_memory.append(quick_mem)
+
+        print(
+            f"Merge Sort | Real-world size: {len(real_data)} | "
+            f"Time: {merge_time:.6f} s | Memory: {merge_mem:.2f} bytes"
+        )
+
+        print(
+            f"Quick Sort | Real-world size: {len(real_data)} | "
+            f"Time: {quick_time:.6f} s | Memory: {quick_mem:.2f} bytes"
+        )
+
+    bubble_sample = load_real_world_ev_data(file_path, limit=2000)
     bubble_time, bubble_memory = measure_algorithm(bubble_sort, bubble_sample)
 
     print(
-        f"Bubble Sort | Real-world size: {len(bubble_sample)} | "
+        f"\nBubble Sort | Real-world size: {len(bubble_sample)} | "
         f"Time: {bubble_time:.6f} s | Memory: {bubble_memory:.2f} bytes"
     )
+
+    plot_real_world_results(
+        real_world_sizes,
+        merge_times,
+        quick_times,
+        merge_memory,
+        quick_memory
+    )
+
+def plot_real_world_results(real_world_sizes, merge_times, quick_times, merge_memory, quick_memory):
+    plt.figure(figsize=(8,5))
+    plt.plot(real_world_sizes,merge_times,marker="o", label="Merge Sort")
+    plt.plot(real_world_sizes, quick_times, marker="o", label="Quick Sort")
+    plt.title("Execution time comparison- Real world data ")
+    plt.xlabel("dataset size")
+    plt.ylabel("time(sec)")
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig("Real_world_time.png")
+    plt.show()
+
+
+    plt.figure(figsize=(8,5))
+    plt.plot(real_world_sizes,merge_memory, marker="o", label="Merge sort")
+    plt.plot(real_world_sizes, quick_memory, marker="o", label="Quick Sort")
+    plt.plot("Memory Usage Comparison- Real world Data")
+    plt.xlabel("dataset size")
+    plt.ylabel("Memory(bytes)")
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig("Real_wold_memory.png")
+    plt.show()
+
 
 def main():
     sizes=[500,1000,2000]
