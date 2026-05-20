@@ -1,160 +1,235 @@
-# Performance Analysis of Sorting Algorithms Using Python
+Performance Analysis of Sorting Algorithms Using Python
 
-## Overview
+Overview
 
-This project presents a systematic performance evaluation of three classical sorting algorithms: Bubble Sort, Merge Sort, and Quick Sort. The algorithms are implemented in Python and analyzed under controlled experimental conditions to compare their execution time and memory usage.
+This project presents a comprehensive performance analysis of classical sorting algorithms using Python. The study evaluates Bubble Sort, Merge Sort, Quick Sort, and Python’s built in sorting implementation under controlled benchmarking conditions. The algorithms were analyzed using execution time, memory consumption, multiple dataset structures, and supplementary real world validation experiments.
 
-The study extends beyond theoretical complexity by incorporating multiple input data structures, repeated benchmarking, and supplementary real-world validation. The goal is to provide a practical understanding of how algorithm performance varies with input characteristics and implementation design.
+The project extends beyond theoretical complexity analysis by investigating how practical performance is influenced by factors such as dataset structure, implementation design, recursion overhead, and memory allocation behaviour. The objective of the study is to provide a clearer understanding of practical sorting algorithm performance in modern computational environments.
 
----
+⸻
 
-## Objectives
+Objectives
 
-- Implement Bubble Sort, Merge Sort, and Quick Sort in Python  
-- Compare execution time and memory consumption across algorithms  
-- Analyze the impact of different dataset structures on performance  
-- Validate results using both synthetic and real world datasets  
-- Visualize performance trends for analytical interpretation  
+* Implement Bubble Sort, Merge Sort, Quick Sort, and Python’s built in sorting algorithm in Python
+* Compare execution time and memory consumption across different sorting implementations
+* Analyze the impact of varying dataset structures on algorithm performance
+* Evaluate sorting behaviour using both synthetic and real world datasets
+* Visualize benchmark results using graphical analysis
+* Relate practical observations to theoretical algorithm complexity
 
----
+⸻
 
-## Algorithms Implemented
+Algorithms Implemented
 
-### Bubble Sort
-Bubble Sort is an iterative comparison based algorithm that repeatedly swaps adjacent elements if they are in the wrong order. It has a worst case time complexity of O(n²).
-An early termination optimization is included to improve performance on already sorted data.
+Bubble Sort
 
-### Merge Sort
-Merge Sort follows a divide and conquer strategy by recursively splitting the dataset into smaller subarrays and merging them in sorted order.
-It guarantees O(n log n) time complexity but requires additional memory for intermediate storage.
+Bubble Sort is an iterative comparison based sorting algorithm that repeatedly traverses the dataset and swaps adjacent elements whenever they are in the incorrect order. An early termination optimization was implemented using a swapped flag, improving efficiency on already sorted datasets.
 
-### Quick Sort
-Quick Sort is a recursive algorithm that partitions the dataset around a pivot element. It performs efficiently in practice with an average time complexity of O(n log n).
-In this implementation, additional memory is used due to list based partitioning.
+* Average/Worst Time Complexity: O(n²)
+* Space Complexity: O(1)
 
----
+⸻
 
-## Methodology
+Merge Sort
 
-### Dataset Types
-The algorithms were tested on five types of synthetic datasets:
-- Random data  
-- Sorted data  
-- Reverse sorted data  
-- Nearly sorted data  
-- Timestamp based data  
+Merge Sort follows a recursive divide-and-conquer strategy by repeatedly splitting the dataset into smaller subarrays and merging them back together in sorted order. The algorithm provides stable and predictable performance across varying dataset structures.
 
-### Dataset Sizes
-- 500  
-- 1000  
-- 2000  
+* Time Complexity: O(n log n)
+* Space Complexity: O(n)
 
-### Performance Metrics
-- Execution time measured using `time.perf_counter()`  
-- Memory usage measured using `tracemalloc`  
+⸻
 
-### Experimental Setup
-- Each test case was executed three times  
-- Average values were recorded to reduce variability  
-- Output correctness was verified using Python’s built in `sorted()` function  
+Quick Sort
 
-### Real-World Validation
-Additional experiments were conducted using a large external dataset (20,000–50,000 records) to validate trends observed in synthetic testing.
+Quick Sort was implemented using a recursive pivot based partitioning strategy. The middle element was selected as the pivot, and the dataset was partitioned into smaller, equal, and greater elements before recursive sorting.
 
----
+* Average Time Complexity: O(n log n)
+* Worst Time Complexity: O(n²)
+* Space Complexity: Depends on recursion depth and partitioning implementation
 
-## System Workflow
+⸻
 
-1. Generate or load dataset  
-2. Select sorting algorithm  
-3. Execute sorting with performance tracking  
-4. Measure execution time and memory usage  
-5. Verify correctness of output  
-6. Repeat runs for consistency  
-7. Store results  
-8. Visualize results using graphs  
+Python Built-in Sort (Timsort)
 
----
+Python’s built in sorted() implementation internally uses Timsort, a hybrid sorting algorithm derived from Merge Sort and Insertion Sort. Timsort is highly optimized for practical workloads and performs particularly efficiently on partially sorted datasets.
 
-## Results Summary
+The inclusion of Python’s built in sorting implementation provided a production level benchmark reference for comparing manually implemented textbook algorithms against optimized real world sorting systems.
 
-- Bubble Sort is inefficient for large unsorted datasets but performs well on already sorted inputs due to early termination  
-- Merge Sort provides stable and predictable performance across all dataset types  
-- Quick Sort achieves the fastest execution time in most unsorted scenarios  
-- Quick Sort exhibits higher memory usage due to implementation specific design  
+⸻
 
-The results confirm theoretical expectations while highlighting the influence of input structure and implementation details on real world performance.
+Methodology
 
----
+Dataset Types
 
-## Visual Output
+Five synthetic dataset structures were generated for benchmarking:
 
-The program generates graphical visualizations for:
-- Execution time vs dataset size  
-- Memory usage vs dataset size  
-- Performance comparison across dataset types  
+* Random data
+* Sorted data
+* Reverse sorted data
+* Nearly sorted data
+* Timestamp-based data
 
----
+These datasets were selected to evaluate how algorithm performance changes under different input conditions and ordering structures.
 
-## Requirements
+⸻
 
-- Python 3.x  
-- Required library:
-  - matplotlib  
+Dataset Sizes
 
-Install dependencies using:
+The primary synthetic benchmark experiments used the following dataset sizes:
 
-```bash
+* 500
+* 1000
+* 2000
+
+Additional real-world benchmarking experiments were conducted using significantly larger datasets containing:
+
+* 20,000 records
+* 50,000 records
+
+⸻
+
+Performance Metrics
+
+The following metrics were measured during benchmarking:
+
+* Execution time using time.perf_counter()
+* Peak memory usage using Python’s tracemalloc module
+
+Each experiment was repeated three times, and the average value was recorded to reduce timing inconsistencies caused by background system activity.
+
+⸻
+
+Real-World Validation
+
+To improve practical relevance, supplementary experiments were conducted using the Washington Electric Vehicle Population dataset. Numerical values from the “Electric Range” attribute were extracted and benchmarked using the implemented sorting algorithms.
+
+Bubble Sort was intentionally restricted to smaller real world samples because its quadratic complexity makes it computationally impractical for large-scale datasets.
+
+⸻
+
+System Workflow
+
+The overall benchmarking workflow of the system is summarized below:
+
+1. Generate or load dataset
+2. Select sorting algorithm
+3. Execute sorting operation
+4. Measure execution time and memory usage
+5. Verify output correctness
+6. Repeat experiments for consistency
+7. Store benchmark results
+8. Generate graphical visualizations for analysis
+
+⸻
+
+Technologies Used
+
+* Python 3.x
+* Matplotlib
+* tracemalloc
+* time.perf_counter()
+* CSV data handling
+
+⸻
+
+Results Summary
+
+The experimental results demonstrated clear differences in performance behaviour between the evaluated sorting algorithms.
+
+* Bubble Sort performed poorly on large unsorted datasets because of its quadratic time complexity, although its early termination optimization allowed efficient execution on already sorted datasets.
+* Merge Sort achieved stable and predictable performance across all dataset structures while maintaining consistent scalability.
+* Quick Sort consistently achieved lower execution times on most unsorted datasets; however, it consumed more memory because of recursive partitioning and temporary list creation.
+* Python’s built in sorting implementation achieved the best overall runtime performance across nearly all dataset categories due to the efficiency of Timsort.
+
+The real world benchmarking experiments supported the trends observed in synthetic testing, demonstrating that practical sorting performance depends not only on theoretical complexity but also on input structure, implementation strategy, memory overhead, and dataset scale.
+
+⸻
+
+Visual Output
+
+The program automatically generates graphical visualizations for:
+
+* Execution time comparison across dataset sizes
+* Memory usage comparison across dataset sizes
+* Performance analysis for different dataset structures
+* Real world dataset benchmarking results
+
+Generated graphs are exported as .png files.
+
+⸻
+
+Requirements
+
+Dependencies
+
+* Python 3.x
+* matplotlib
+
+Install required dependencies using:
+
 pip install matplotlib
 
+⸻
 
+Usage
 
+Run the main benchmarking script:
 
-
-**Usage**
-
-Run the main script:
 python Sorting_Algorithms.py
 
 The program will:
-	•	Execute all benchmark tests
-	•	Display results in the terminal
-	•	Generate and display performance graphs
+
+* Execute all benchmark experiments
+* Display benchmark results in the terminal
+* Generate and display performance graphs
+* Export graph visualizations as image files
 
 ⸻
 
-**Project Structure**
+Project Structure
+
 Sorting_Algorithms.py
- # Main implementation and benchmarking script
+│
+├── Sorting algorithm implementations
+├── Synthetic dataset generators
+├── Benchmarking functions
+├── Memory profiling and timing utilities
+├── Real-world dataset testing
+└── Graph visualization generation
 
-**Dataset Note**
+⸻
 
-The real world dataset is not included in this repository due to its size.
-It should be downloaded separately and placed in the project directory if real world testing is required.
+Dataset Note
 
-**Limitations**
-	•	Results may vary depending on system performance and background processes
-	•	Memory usage depends on Python implementation details
-	•	Synthetic datasets may not fully represent real world complexity
-	•	Dataset sizes are limited compared to large scale production environments
+The real world dataset used for benchmarking is not included in this repository because of file size limitations. The dataset should be downloaded separately and placed within the project directory before running the real world validation experiments.
 
-**Future Work**
-	•	Extend benchmarking to larger datasets
-	•	Implement additional sorting algorithms (e.g., Heap Sort, Insertion Sort)
-	•	Optimize Quick Sort for in place execution
-	•	Export results for further analysis
-	•	Improve visualization and reporting
+⸻
 
-**Author**
+Limitations
+
+* Benchmark results may vary depending on hardware performance and background system activity
+* Memory measurements reflect Python runtime allocation behaviour rather than exact hardware level memory consumption
+* Synthetic datasets cannot fully capture the complexity of real world data distributions
+* Python interpreter overhead may influence practical execution performance
+* The benchmark dataset sizes remain smaller than large scale production level systems processing millions of records
+
+⸻
+
+Future Work
+
+Potential future improvements and extensions include:
+
+* Benchmarking larger real-world datasets from additional domains
+* Implementing additional sorting algorithms such as Heap Sort and Insertion Sort
+* Investigating sorting stability in database oriented systems
+* Exploring parallel and distributed sorting approaches
+* Evaluating external memory sorting techniques for large scale datasets
+* Extending statistical analysis and visualization techniques
+
+⸻
+
+Author
 
 Shaurya Arora
-Computer Science Project (Phase 2)
-
-⸻
-
-**Conclusion
-**
-This project demonstrates that while theoretical complexity provides a strong baseline,
-actual algorithm performance is influenced by input structure, implementation strategy,and system level factors.
-The study provides a practical perspective on algorithm efficiency through structured experimentation.
-
+Master’s Level Computer Science Project
+Performance Analysis of Sorting Algorithms Using Python
